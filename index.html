@@ -16,7 +16,30 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
 <style>
+  /* ===== Animations & Transitions ===== */
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+  @keyframes slideInLeft { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+  @keyframes scaleIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes glow { 0%, 100% { box-shadow: 0 0 5px rgba(11, 110, 105, 0.2); } 50% { box-shadow: 0 0 20px rgba(11, 110, 105, 0.4); } }
+  
+  .animate-fade-in { animation: fadeIn 0.3s ease-out; }
+  .animate-slide-in-right { animation: slideInRight 0.3s ease-out; }
+  .animate-slide-in-left { animation: slideInLeft 0.3s ease-out; }
+  .animate-scale-in { animation: scaleIn 0.25s ease-out; }
+  .animate-pulse { animation: pulse 2s ease-in-out infinite; }
+  .animate-float { animation: float 3s ease-in-out infinite; }
+  .animate-glow { animation: glow 2s ease-in-out infinite; }
+  
+  .transition-all { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+  .transition-transform { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+  .transition-colors { transition: color 0.2s, background-color 0.2s, border-color 0.2s; }
+  
   :root{
     --primary:#0B6E69;
     --primary-dark:#075853;
@@ -32,6 +55,14 @@
     --border:#E5E7EB;
     --accent:#F59E0B;
     --accent-dark:#B45309;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+    --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+    --shadow-xl: 0 20px 25px rgba(0,0,0,0.15);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
   }
   *{box-sizing:border-box;}
   [data-theme="dark"]{
@@ -96,9 +127,21 @@
   .header-row{ display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
   .header-row h1{ margin:0; font-weight:900; font-size:19px; color:#fff; }
   .icon-btn{
-    background:rgba(255,255,255,.14); border:none; color:#fff; width:34px; height:34px; border-radius:9px;
-    font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    background:rgba(255,255,255,.14); border:none; color:#fff; width:40px; height:40px; border-radius:var(--radius-md);
+    font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
   }
+  .icon-btn:hover{
+    background:rgba(255,255,255,.22);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .icon-btn:active{
+    transform: scale(0.92);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+  .icon-btn i{ font-size: 22px; }
   .header-spacer{ width:34px; flex-shrink:0; }
   .tabs{ display:flex; gap:6px; }
   .tabs button{
@@ -225,14 +268,35 @@
   /* ===== Search + Add row ===== */
   .search-add-row{ display:flex; align-items:center; gap:8px; margin:14px 16px 10px; }
   .btn-add-compact{
-    flex-shrink:0; border:none; background:var(--primary); color:#fff; font-weight:800; font-size:13.5px;
-    padding:0 16px; height:36px; border-radius:10px; cursor:pointer; white-space:nowrap;
+    flex-shrink:0; border:none; background:linear-gradient(135deg, var(--primary), var(--primary-dark)); color:#fff; font-weight:800; font-size:13.5px;
+    padding:0 18px; height:40px; border-radius:var(--radius-md); cursor:pointer; white-space:nowrap;
+    box-shadow: 0 4px 12px rgba(11, 110, 105, 0.3);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
+  .btn-add-compact:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(11, 110, 105, 0.4);
+  }
+  .btn-add-compact:active{
+    transform: scale(0.95) translateY(0);
+    box-shadow: 0 2px 8px rgba(11, 110, 105, 0.25);
+  }
+  .btn-add-compact i{ font-size: 18px; }
   .search-box-sm{
-    margin:0 !important; flex:1; min-width:0; height:36px; padding:0 10px !important; gap:5px !important;
+    margin:0 !important; flex:1; min-width:0; height:40px; padding:0 12px !important; gap:6px !important;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
   }
-  .search-box-sm span{ font-size:12.5px; flex-shrink:0; }
-  .search-box-sm input{ font-size:12.5px !important; }
+  .search-box-sm:focus-within{
+    box-shadow: 0 0 0 3px rgba(11, 110, 105, 0.15);
+    border-color: var(--primary);
+  }
+  .search-box-sm span{ font-size:16px; flex-shrink:0; opacity: 0.7; }
+  .search-box-sm input{ font-size:13.5px !important; }
   .contacts-mini-summary{ display:flex; gap:7px; margin:-2px 16px 10px; }
   .contacts-mini-pill{ flex:1; display:flex; align-items:center; justify-content:space-between; gap:6px; padding:7px 9px; border:1px solid var(--border); border-radius:9px; background:var(--surface); font-size:11px; font-weight:700; transition:transform .2s ease,box-shadow .2s ease; }
   .contacts-mini-pill:hover{ transform:translateY(-1px); box-shadow:0 4px 11px rgba(0,0,0,.08); }
@@ -253,10 +317,24 @@
     padding:0 16px 12px;
   }
   .btn-add{
-    width:100%; border:none; padding:15px; border-radius:12px;
-    background:var(--accent); color:#fff; font-weight:900; font-size:15.5px;
-    box-shadow:0 4px 14px rgba(245,158,11,.4); cursor:pointer;
+    width:100%; border:none; padding:16px; border-radius:var(--radius-lg);
+    background:linear-gradient(135deg, var(--accent), var(--accent-dark)); color:#fff; font-weight:900; font-size:15.5px;
+    box-shadow:0 6px 20px rgba(245,158,11,.45); cursor:pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
   }
+  .btn-add:hover{
+    transform: translateY(-3px);
+    box-shadow:0 8px 28px rgba(245,158,11,.55);
+  }
+  .btn-add:active{
+    transform: scale(0.97) translateY(0);
+    box-shadow:0 4px 12px rgba(245,158,11,.35);
+  }
+  .btn-add i{ font-size: 20px; }
 
   /* ===== Full screen overlays ===== */
   .overlay{
@@ -660,12 +738,10 @@
 
   <header class="top">
     <div class="header-row">
-      <button type="button" class="icon-btn" id="hamburgerBtn">☰</button>
+      <button type="button" class="icon-btn" id="hamburgerBtn"><i class="ph ph-list"></i></button>
       <h1>محاسبي الأول</h1>
       <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="الوضع الداكن / الفاتح">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-          <path d="M12 3a9 9 0 1 0 9 9c0-.46-.03-.92-.08-1.36A5.5 5.5 0 0 1 12.36 3.08 9.03 9.03 0 0 0 12 3z" fill="#fff"/>
-        </svg>
+        <i class="ph ph-moon" style="color: #fff; font-size: 20px;"></i>
       </button>
     </div>
     <div style="display:flex; gap:6px; align-items:stretch; position:relative;">
@@ -675,14 +751,14 @@
         <button type="button" data-tab="مصروف">مصروفات شخصية</button>
       </div>
       <button type="button" id="toolsMenuBtn" class="tools-menu-btn" title="أدوات">
-        <span>⋯</span>
+        <i class="ph ph-dots-three-vertical"></i>
       </button>
       <div class="tools-menu-panel" id="toolsMenuPanel">
-        <div class="tools-menu-item" id="toolsDailySpendBtn"><span class="ic">🧭</span><span>أين صرفت فلوسي اليوم؟</span></div>
-        <div class="tools-menu-item" id="toolsMoneySettingsBtn"><span class="ic">🏷️</span><span>مصادر الفلوس والفئات</span></div>
-        <div class="tools-menu-item" id="toolsCashBoxBtn"><span class="ic">💰</span><span>الصندوق</span></div>
-        <div class="tools-menu-item" id="toolsInvoicesBtn"><span class="ic">🧾</span><span>الفواتير والتحصيل</span></div>
-        <div class="tools-menu-item" id="toolsDashboardBtn"><span class="ic">📊</span><span>لوحة الأرصدة</span></div>
+        <div class="tools-menu-item" id="toolsDailySpendBtn"><i class="ph ph-compass" style="font-size: 18px; margin-left: 8px;"></i><span>أين صرفت فلوسي اليوم؟</span></div>
+        <div class="tools-menu-item" id="toolsMoneySettingsBtn"><i class="ph ph-tag" style="font-size: 18px; margin-left: 8px;"></i><span>مصادر الفلوس والفئات</span></div>
+        <div class="tools-menu-item" id="toolsCashBoxBtn"><i class="ph ph-wallet" style="font-size: 18px; margin-left: 8px;"></i><span>الصندوق</span></div>
+        <div class="tools-menu-item" id="toolsInvoicesBtn"><i class="ph ph-receipt" style="font-size: 18px; margin-left: 8px;"></i><span>الفواتير والتحصيل</span></div>
+        <div class="tools-menu-item" id="toolsDashboardBtn"><i class="ph ph-chart-pie-slice" style="font-size: 18px; margin-left: 8px;"></i><span>لوحة الأرصدة</span></div>
       </div>
     </div>
   </header>
@@ -692,9 +768,9 @@
     <!-- Contacts view (عميل/مورد) -->
     <div id="contactsView">
       <div class="search-add-row">
-        <button type="button" class="btn-add-compact" id="addContactBtn">+ إضافة</button>
+        <button type="button" class="btn-add-compact" id="addContactBtn"><i class="ph ph-plus"></i><span>إضافة</span></button>
         <div class="search-box search-box-sm">
-          <span>🔍</span>
+          <i class="ph ph-magnifying-glass"></i>
           <input type="text" id="contactSearchInput" placeholder="ابحث بالاسم...">
         </div>
       </div>
@@ -705,7 +781,7 @@
     <!-- Expenses view (مصروف) -->
     <div id="expensesView" style="display:none">
       <div class="search-box">
-        <span>🔍</span>
+        <i class="ph ph-magnifying-glass"></i>
         <input type="text" id="expenseSearchInput" placeholder="ابحث في التفاصيل...">
       </div>
       <div class="list" id="expensesList"></div>
@@ -754,7 +830,7 @@
   </div>
 
   <div class="add-bar" id="expenseAddBar" style="display:none">
-    <button type="button" class="btn-add" id="openExpenseAddBtn">+ إضافة مصروف</button>
+    <button type="button" class="btn-add" id="openExpenseAddBtn"><i class="ph ph-wallet"></i><span>إضافة مصروف</span></button>
   </div>
 
   <!-- Contact detail overlay -->
@@ -764,12 +840,12 @@
       <h2 id="contactDetailTitle">اسم العميل</h2>
       <div class="header-actions">
         <button type="button" class="icon-btn-sm export-icon" id="contactCsvBtn" title="تصدير Excel">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" fill="#22C55E"/><path d="M7 8h10M7 12h10M7 16h6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <i class="ph ph-file-xls" style="font-size: 18px; color: #22C55E;"></i>
         </button>
         <button type="button" class="icon-btn-sm export-icon" id="contactPdfBtn" title="تصدير PDF">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" fill="#EF4444"/><path d="M7 16V8h3a2 2 0 1 1 0 4H7m7-4v8m0-8h2.5M14 12h2" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <i class="ph ph-file-pdf" style="font-size: 18px; color: #EF4444;"></i>
         </button>
-        <button type="button" class="icon-btn-sm" id="contactMenuBtn" title="خيارات">⋮</button>
+        <button type="button" class="icon-btn-sm" id="contactMenuBtn" title="خيارات"><i class="ph ph-dots-three-vertical"></i></button>
       </div>
     </div>
     <div class="overlay-body">
@@ -777,7 +853,7 @@
         <div class="account-summary-grid" id="contactTotals"></div>
       </section>
       <div class="search-box" style="margin:0 0 12px">
-        <span>🔍</span>
+        <i class="ph ph-magnifying-glass"></i>
         <input type="text" id="contactTxnSearchInput" placeholder="ابحث في التفاصيل...">
       </div>
       <div class="stmt-wrap">
@@ -796,7 +872,7 @@
       </div>
     </div>
     <div class="overlay-footer">
-      <button type="button" class="btn-add" id="openContactAddTxnBtn" style="width:100%">+ إضافة حركة</button>
+      <button type="button" class="btn-add" id="openContactAddTxnBtn" style="width:100%"><i class="ph ph-plus-circle"></i><span>إضافة حركة</span></button>
     </div>
   </div>
 
@@ -811,19 +887,7 @@
 
         <div class="qg-row">
           <button type="button" class="qg-icon qg-icon-btn calc-trigger" id="calcTriggerBtn" title="آلة حاسبة">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
-              <rect x="4" y="2" width="16" height="20" rx="3.5" fill="#1D4ED8"/>
-              <rect x="6.7" y="4.7" width="10.6" height="4.2" rx="1.2" fill="#BFDBFE"/>
-              <circle cx="7.8" cy="12" r="1.25" fill="#EFF6FF"/>
-              <circle cx="12" cy="12" r="1.25" fill="#EFF6FF"/>
-              <circle cx="16.2" cy="12" r="1.25" fill="#EFF6FF"/>
-              <circle cx="7.8" cy="15.9" r="1.25" fill="#EFF6FF"/>
-              <circle cx="12" cy="15.9" r="1.25" fill="#EFF6FF"/>
-              <circle cx="16.2" cy="15.9" r="1.25" fill="#EFF6FF"/>
-              <circle cx="7.8" cy="19.4" r="1.25" fill="#EFF6FF"/>
-              <circle cx="12" cy="19.4" r="1.25" fill="#EFF6FF"/>
-              <circle cx="16.2" cy="19.4" r="1.25" fill="#EFF6FF"/>
-            </svg>
+            <i class="ph ph-calculator" style="font-size: 20px; color: #1D4ED8;"></i>
           </button>
           <input type="number" id="amountInput" placeholder="0.00" inputmode="decimal" step="0.01" min="0" autofocus>
           <div class="qg-context" id="contextLine">مصروف شخصي</div>
@@ -831,7 +895,9 @@
 
         <div class="qg-row">
           <input type="date" id="dateInput" class="qg-date">
-          <label for="imgInput" class="qg-icon qg-icon-btn" id="imgActionBtn" title="إضافة صورة إثبات">📷</label>
+          <label for="imgInput" class="qg-icon qg-icon-btn" id="imgActionBtn" title="إضافة صورة إثبات">
+            <i class="ph ph-camera" style="font-size: 18px;"></i>
+          </label>
           <input type="file" id="imgInput" accept="image/*" style="display:none">
           <input type="text" id="detailsInput" class="qg-details" list="detailsSuggestions" placeholder="تفاصيل العملية">
           <datalist id="detailsSuggestions"></datalist>
